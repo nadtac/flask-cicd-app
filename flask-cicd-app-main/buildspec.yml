@@ -6,6 +6,7 @@ phases:
       python: 3.9
     commands:
       - echo "Dependencies installation started"
+      - cd flask-cicd-app-main
       - pip install --upgrade pip
       - pip install -r requirements.txt
       - echo "Verifying Flask installation"
