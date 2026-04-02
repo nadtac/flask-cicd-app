@@ -6,39 +6,39 @@ phases:
       python: 3.9
     commands:
       - echo "Dependencies installation started"
-      - cd flask-cicd-app-main
       - pip install --upgrade pip
-      - pip install -r requirements.txt
+      - pip install -r flask-cicd-app-main/requirements.txt
       - echo "Verifying Flask installation"
       - python3 -c "import flask; print('Flask version:', flask.__version__)"
-  
+
   pre_build:
     commands:
       - echo "Pre-build phase started"
       - echo "Checking Python syntax"
-      - python3 -m py_compile web.py
-      - python3 -m py_compile scripts/*.py
+      - python3 -m py_compile flask-cicd-app-main/web.py
+      - python3 -m py_compile flask-cicd-app-main/scripts/*.py
       - echo "Syntax check completed"
-  
+
   build:
     commands:
       - echo "Build started"
       - echo "Running application tests"
-      - python3 test_app.py
+      - python3 flask-cicd-app-main/test_app.py
       - echo "Tests completed successfully"
       - echo "Making scripts executable"
-      - chmod +x scripts/*.sh
-      - chmod +x scripts/*.py
-  
+      - chmod +x flask-cicd-app-main/scripts/*.sh
+      - chmod +x flask-cicd-app-main/scripts/*.py
+
   post_build:
     commands:
       - echo "Post-build phase started"
       - echo "Build completed successfully"
-      - ls -la
+      - ls -la flask-cicd-app-main
       - echo "Listing scripts directory:"
-      - ls -la scripts/
+      - ls -la flask-cicd-app-main/scripts/
 
 artifacts:
+  base-directory: flask-cicd-app-main
   files:
     - web.py
     - test_app.py
